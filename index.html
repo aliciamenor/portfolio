@@ -20,21 +20,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=11">
+<script>
+(function () {
+  var stored = localStorage.getItem('theme');
+  var theme = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+})();
+</script>
 </head>
 <body>
 
 <div class="progress-bar" id="progressBar"></div>
 
-<a href="#main" class="skip-link">Saltar al contenido</a>
+<a href="#main" class="skip-link" data-i18n="skip">Saltar al contenido</a>
 <header class="site-header" id="siteHeader">
   <a href="#top" class="logo">A<span class="accent">&lt;</span></a>
   <nav class="nav" aria-label="Principal">
-    <a href="#about">about</a>
-    <a href="#references">references</a>
-    <a href="#projects">projects</a>
+    <a href="#about" data-i18n="nav.about">about</a>
+    <a href="#references" data-i18n="nav.references">references</a>
+    <a href="#projects" data-i18n="nav.projects">projects</a>
   </nav>
-  <a href="#contact" class="pill-btn header-pill">let's talk</a>
+  <div class="header-controls">
+    <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch to Spanish">EN</button>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Cambiar a modo oscuro">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.5 12H2M22 12h-2.5M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a href="#contact" class="pill-btn header-pill" data-i18n="cta.letstalk">let's talk</a>
+  </div>
 </header>
 
 <!-- ============ HERO ============ -->
@@ -55,38 +69,41 @@
         <h1 class="hero-h1" id="heroH1"><span id="h1Text"></span><span class="caret" id="caret"></span></h1>
         <div class="hero-subtitle">
           <div class="hero-role">Product Manager</div>
-          <div class="hero-tagline">Connecting business, customer and technology to create products with impact</div>
+          <div class="hero-tagline" data-i18n="hero.tagline">Connecting business, customer and technology to create products with impact</div>
         </div>
 
-        <div class="hero-status"><span class="status-dot" aria-hidden="true"></span>Available now</div>
+        <div class="hero-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.available">Available now</span></div>
+        <div class="hero-flow" data-i18n="hero.flow">From discovery to delivery.</div>
 
         <ul class="hero-skills">
-          <li class="skill-pill">Product management</li>
-          <li class="skill-pill">Go-to-Market</li>
-          <li class="skill-pill">Data-Informed</li>
-          <li class="skill-pill">AI</li>
-          <li class="skill-pill">Builder</li>
+          <li class="skill-pill" data-i18n="skill.mvp">MVP</li>
+          <li class="skill-pill" data-i18n="skill.dataDriven">Data driven</li>
+          <li class="skill-pill" data-i18n="skill.stakeholder">Stakeholder management</li>
+          <li class="skill-pill" data-i18n="skill.aiBuilding">AI Building</li>
+          <li class="skill-pill" data-i18n="skill.backlog">Product backlog</li>
         </ul>
 
         <div class="hero-icon-links">
-          <a href="mailto:amenorgomez@gmail.com" class="icon-btn" aria-label="Enviar email a Alicia">
+          <a href="mailto:amenorgomez@gmail.com" class="hero-cta-btn hero-cta-solid">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+            <span data-i18n="hero.contact">Contact</span>
           </a>
-          <a href="https://www.linkedin.com/in/aliciamenorgomez/" target="_blank" rel="noopener" class="icon-btn" aria-label="Perfil de LinkedIn de Alicia (se abre en una pestaña nueva)">
+          <a href="https://www.linkedin.com/in/aliciamenorgomez/" target="_blank" rel="noopener" class="hero-cta-btn hero-cta-outline">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.2" cy="8.2" r="1.15"/><path d="M7.1 10.8h2.2v7.1H7.1z"/><path d="M11.3 10.8h2.1v1.02c.42-.62 1.24-1.2 2.32-1.2 1.9 0 2.68 1.24 2.68 3.2v4.08h-2.2v-3.7c0-.98-.36-1.62-1.24-1.62-.72 0-1.11.5-1.3.98-.07.18-.06.42-.06.66v3.68h-2.2z"/></svg>
+            <span>LinkedIn</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span>
           </a>
         </div>
       </div>
     </div>
 
-    <div class="hero-hint" id="heroHint" aria-hidden="true">SCROLL ↓</div>
+    <div class="hero-hint" id="heroHint" aria-hidden="true" data-i18n="hero.scroll">SCROLL ↓</div>
   </div>
 </section>
 
 <!-- ============ MARQUEE ============ -->
 <div class="marquee-wrap">
-  <div class="marquee-label" id="recognitionsLabel">RECOGNITIONS</div>
-  <ul class="visually-hidden" aria-labelledby="recognitionsLabel">
+  <div class="marquee-label" id="recognitionsLabel" data-i18n="marquee.label">RECOGNITIONS</div>
+  <ul class="visually-hidden" aria-labelledby="recognitionsLabel" data-i18n-html="marquee.list">
     <li>ESIC Excellence Award</li>
     <li>ESIC Honor Roll</li>
     <li>Banco Santander Top Talent 2021</li>
@@ -95,7 +112,7 @@
     <li>2nd place · Hackathon Cabify 2026</li>
     <li>Nova Talent Member</li>
   </ul>
-  <div class="marquee-track" aria-hidden="true">
+  <div class="marquee-track" aria-hidden="true" id="marqueeTrack" data-i18n-html="marquee.track">
     <div class="marquee-group">
       <span>ESIC EXCELLENCE AWARD</span><span class="accent-star">✦</span>
       <span>ESIC HONOR ROLL</span><span class="accent-star">✦</span>
@@ -117,79 +134,84 @@
   </div>
 </div>
 
-<!-- ============ ABOUT ============ -->
-<section id="about" class="about-section">
-  <div class="section-eyebrow" data-reveal>A&lt; ABOUT</div>
-  <div class="about-grid">
-    <div data-reveal>
-      <h2 class="about-h2">Hi, I'm Alicia.</h2>
-      <p class="about-p">I owned the end-to-end of a beer tap ecommerce at a leading FMCG company (product, growth, operations). Managed 25+ technical partners, doubled digital sales in 6 months, and hit 20% recurrence. That's how I work: end-to-end, structured, results-driven, mixing creativity with data-backed decisions and a focus on delivery.</p>
-      <p class="about-p">I came from marketing, so I'm obsessed with users, their experience, and their pain points. I use AI tools to move faster and decide better.</p>
-      <p class="about-p">Non-technical, but not helpless: I build fast with AI and no-code, and I'm the first to loop in an engineer when it's time to do it properly. Check out the terminal nearby to discover more about me.</p>
+<!-- ============ ABOUT INTRO (full-screen email) ============ -->
+<section id="about" class="about-intro">
+  <div class="email-window" id="terminal">
+    <div class="email-bar" id="terminalBar">
+      <span class="email-dot email-dot-red"></span>
+      <span class="email-dot email-dot-yellow"></span>
+      <span class="email-dot email-dot-green"></span>
+      <div class="email-bar-label" data-i18n="about.email.draftLabel">New message</div>
     </div>
-    <div data-reveal class="terminal-slot" id="terminalSlot">
-      <button class="about-term-btn" id="startBtn">▸ open terminal</button>
-
-      <div class="terminal" id="terminal">
-        <div class="terminal-bar" id="terminalBar">
-          <div class="terminal-dot"></div>
-          <div class="terminal-label">A&lt; SESSION · LIVE</div>
-          <div class="terminal-clock" id="terminalClock"></div>
-          <button class="terminal-close" id="terminalClose" aria-label="Cerrar terminal">×</button>
-        </div>
-        <div class="terminal-body" id="terminalBody"><span id="termText"></span><span class="caret term-caret"></span></div>
-      </div>
+    <div class="email-fields">
+      <div class="email-field"><span class="email-field-label" data-i18n="about.email.toLabel">To</span><span data-i18n="about.email.to">hiring@yourteam.com</span></div>
+      <div class="email-field"><span class="email-field-label" data-i18n="about.email.subjectLabel">Subject</span><span data-i18n="about.email.subject">Hi, I'm Alicia Menor</span></div>
     </div>
+    <div class="email-body" id="terminalBody"><div id="termText" data-i18n-html="terminal.termHtml">
+      <p><span class="email-lede email-emphasis">I&rsquo;m a Product Manager</span> with three years of experience in digital environments, with a background in innovation and marketing.</p>
+      <p>I started in marketing wondering why people get obsessed with certain products and not others, and I stayed in product for the real problems: <span class="email-emph-strong email-emphasis">talking to users and building solutions that actually work for them.</span></p>
+      <p class="email-subhead email-emphasis">How do I work?</p>
+      <ul class="email-list-dot">
+        <li>I focus on driving business objectives through user-centered products.</li>
+        <li>I start small: I turn ideas into MVPs, validate them with real users and iterate to deliver value incrementally and work in a more agile way.</li>
+        <li>I work closely with stakeholders from requirements gathering onwards, so business needs, user needs and execution stay aligned.</li>
+        <li>I bring an empathetic and assertive way of working, combining creativity, data analysis and prioritization with a strong focus on delivery.</li>
+        <li><span class="email-emph-underline email-emphasis">I integrate AI tools to streamline processes, improve decision-making and build prototypes.</span></li>
+      </ul>
+      <p class="email-subhead email-emphasis">Achievements?</p>
+      <ul class="email-list-arrow">
+        <li>2× digital sales in 6 months, at Mahou San Miguel</li>
+        <li>1st place, no-code + AI hackathon (Cink Venturing)</li>
+        <li>2nd place, product + AI hackathon (Cabify)</li>
+        <li>1 of 60 selected from 1,100+ applicants, at BYG</li>
+        <li>Nova Member and Academic Excellence Award at ESIC University</li>
+      </ul>
+      <p class="email-sign">Best,<br>A<span class="accent">&lt;</span></p>
+    </div></div>
   </div>
+</section>
 
+<!-- ============ ABOUT (experience & education) ============ -->
+<section class="about-section">
+  <div class="edu-label" style="margin-top: 0" data-i18n="about.experience">EXPERIENCE</div>
   <div class="experience-list" id="experience">
     <div class="exp-row" data-reveal>
       <div class="exp-org"><img class="exp-logo" src="assets/logo-generation.png" alt="" loading="lazy"><div class="exp-org-name">Fundación Generation Spain</div></div>
-      <div class="exp-role">Product Manager, Operations &amp; Marketing Specialist <span class="dim2">· Education &amp; employment</span></div>
+      <div class="exp-role" data-i18n-html="exp.generation">Product Manager, Operations &amp; Marketing Specialist <span class="dim2">· Education &amp; employment</span></div>
       <div class="exp-years">2025—2026</div>
     </div>
     <div class="exp-row" data-reveal>
-      <div class="exp-org"><div class="exp-icon" aria-hidden="true"></div><div class="exp-org-name">Círculo (Cink Venturing)</div></div>
-      <div class="exp-role">Co-founder <span class="dim2">· 0→1 · AI grant platform</span></div>
-      <div class="exp-years">2025</div>
-    </div>
-    <div class="exp-row" data-reveal>
       <div class="exp-org"><img class="exp-logo" src="assets/logo-mahou.png" alt="" loading="lazy"><div class="exp-org-name">Mahou San Miguel</div></div>
-      <div class="exp-role">Innovation Product Manager <span class="dim2">· FMCG · beverages</span></div>
+      <div class="exp-role" data-i18n-html="exp.mahou">Innovation Product Manager <span class="dim2">· FMCG · beverages</span></div>
       <div class="exp-years">2023—2024</div>
     </div>
     <div class="exp-row" data-reveal>
-      <div class="exp-org"><div class="exp-icon" aria-hidden="true"></div><div class="exp-org-name">BYG · Fundación LQDVI</div></div>
-      <div class="exp-role">SalarySailor — Team Coordinator &amp; Research <span class="dim2">· 1 of 60 selected of 1,100+</span></div>
-      <div class="exp-years">2023</div>
-    </div>
-    <div class="exp-row" data-reveal>
       <div class="exp-org"><img class="exp-logo" src="assets/logo-omnicom.png" alt="" loading="lazy"><div class="exp-org-name">Omnicom PR Group</div></div>
-      <div class="exp-role">Digital Marketing &amp; Comms Junior <span class="dim2">· Communications · PR</span></div>
+      <div class="exp-role" data-i18n-html="exp.omnicom">Digital Marketing &amp; Comms Junior <span class="dim2">· Communications · PR</span></div>
       <div class="exp-years">2022</div>
     </div>
     <div class="exp-row" data-reveal>
       <div class="exp-org"><img class="exp-logo" src="assets/logo-ipmark.png" alt="" loading="lazy"><div class="exp-org-name">IPMARK, DARetail &amp; Best!N Awards</div></div>
-      <div class="exp-role">Marketing Junior <span class="dim2">· Media · B2B events</span></div>
+      <div class="exp-role" data-i18n-html="exp.ipmark">Marketing Junior <span class="dim2">· Media · B2B events</span></div>
       <div class="exp-years">2021</div>
     </div>
   </div>
 
   <div class="edu-grid" data-reveal>
     <div>
-      <div class="edu-label">EDUCATION</div>
-      <div class="edu-title">Double Degree in Advertising, PR &amp; Marketing (bilingual)</div>
-      <div class="edu-sub">ESIC University · 2018–2023 · GPA 9/10, Excellence Award + Honor Roll</div>
+      <div class="edu-label" data-i18n="edu.label">EDUCATION</div>
+      <div class="edu-title" data-i18n="edu.title1">Double Degree in Advertising, PR &amp; Marketing (bilingual)</div>
+      <div class="edu-sub" data-i18n="edu.sub1">ESIC University · 2018–2023 · GPA 9/10, Excellence Award + Honor Roll</div>
       <div class="edu-title">Erasmus+</div>
-      <div class="edu-sub">Vern University, Zagreb · 2021–2022</div>
+      <div class="edu-sub" data-i18n="edu.sub2">Vern University, Zagreb · 2021–2022</div>
     </div>
     <div>
-      <div class="edu-label">ALSO</div>
+      <div class="edu-label" data-i18n="edu.also">ALSO</div>
       <div class="also-list">
-        <div>Product Management Mentorship (80h) <span class="dim2">· Paco Crespo, Head of Product at Exalt · 2025–2026</span></div>
-        <div>Growth Marketing Specialization <span class="dim2">· ESIC Business School · 2026</span></div>
-        <div>NoCode4CULTURE Incubation, MVP Development <span class="dim2">· Cink Venturing · 2025</span></div>
-        <div>Advanced Agile Project Management (90h) <span class="dim2">· Infoser Technological Solutions · 2025</span></div>
+        <div data-i18n-html="edu.also1">Product Management Mentorship (80h) <span class="dim2">· Paco Crespo, Head of Product at Exalt · 2025–2026</span></div>
+        <div data-i18n-html="edu.also2">Growth Marketing Specialization <span class="dim2">· ESIC Business School · 2026</span></div>
+        <div data-i18n-html="edu.also3">NoCode4CULTURE Incubation, MVP Development <span class="dim2">· Cink Venturing · 2025</span></div>
+        <div data-i18n-html="edu.also4">Advanced Agile Project Management (90h) <span class="dim2">· Infoser Technological Solutions · 2025</span></div>
       </div>
     </div>
   </div>
@@ -197,8 +219,8 @@
 
 <!-- ============ REFERENCES ============ -->
 <section id="references" class="references-section">
-  <div class="section-eyebrow" data-reveal>A&lt; REFERENCES</div>
-  <h2 class="references-h2" data-reveal>What people say about working with me</h2>
+  <div class="section-eyebrow" data-reveal data-i18n="refs.eyebrow">A&lt; REFERENCES</div>
+  <h2 class="references-h2" data-reveal data-i18n="refs.h2">What people say about working with me</h2>
   <div class="references-grid">
     <div class="ref-card" data-reveal>
       <div class="ref-person">
@@ -208,7 +230,7 @@
           <div class="ref-role">Chief Innovation Officer · Mahou San Miguel</div>
         </div>
       </div>
-      <div class="ref-quote">Alicia stands out for her proactivity, positive attitude and eagerness to learn. Her creativity and strategic vision let her tackle challenges effectively and deliver innovative solutions. During her time on the Innovation team at Mahou San Miguel, she showed a strong ability to adapt to new challenges, collaborate effectively with teams, and add value to projects.</div>
+      <div class="ref-quote" data-i18n="refs.miguel">Alicia stands out for her proactivity, positive attitude and eagerness to learn. Her creativity and strategic vision let her tackle challenges effectively and deliver innovative solutions. During her time on the Innovation team at Mahou San Miguel, she showed a strong ability to adapt to new challenges, collaborate effectively with teams, and add value to projects.</div>
     </div>
     <div class="ref-card" data-reveal>
       <div class="ref-person">
@@ -218,7 +240,7 @@
           <div class="ref-role">Digital Innovation and Consumer Manager · Mahou San Miguel</div>
         </div>
       </div>
-      <div class="ref-quote">Alicia combines the best a young professional can offer with what you'd expect from someone with many years of experience. She's enthusiastic, curious and always eager to learn. At the same time, she adapts to her environment with maturity and responsibility. She's proactive, enjoys working with others, and doesn't shy away from complex challenges. I'd love to work with her again.</div>
+      <div class="ref-quote" data-i18n="refs.lourdes">Alicia combines the best a young professional can offer with what you'd expect from someone with many years of experience. She's enthusiastic, curious and always eager to learn. At the same time, she adapts to her environment with maturity and responsibility. She's proactive, enjoys working with others, and doesn't shy away from complex challenges. I'd love to work with her again.</div>
     </div>
     <div class="ref-card" data-reveal>
       <div class="ref-person">
@@ -228,7 +250,7 @@
           <div class="ref-role">Lead Innovation Manager · Mahou San Miguel</div>
         </div>
       </div>
-      <div class="ref-quote">
+      <div class="ref-quote" data-i18n-html="refs.julio">
         <p>Alicia has been an essential member of the team on the projects she's taken part in over the past year. Despite her youth, she has shown exceptional responsibility, adaptability, initiative, proactivity and creativity.</p>
         <p>She has always delivered her work on time and to an impeccable standard. Her commitment to excellence shows in every project she leads (product design, communication campaigns) or takes part in (e.g. stock management, procurement), always adapting to the needs of the Grifo Mahou en Casa project and to internal challenges.</p>
         <p>She doesn't just anticipate needs — she proposes and executes innovative strategies that led to significant improvements in our processes and results. I'm convinced she'll be an outstanding asset to any team, and I recommend her without reservation.</p>
@@ -236,89 +258,129 @@
     </div>
   </div>
   <a href="https://www.linkedin.com/in/aliciamenorgomez/" target="_blank" rel="noopener" class="references-link" data-reveal>
-    See all recommendations on LinkedIn <span>→</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+    <span data-i18n="refs.linkedin">See all recommendations on LinkedIn</span> <span>→</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span>
   </a>
 </section>
 
 <!-- ============ PROJECTS ============ -->
 <section id="projects" class="projects-section">
   <div class="projects-inner">
-    <div class="section-eyebrow eyebrow-dark" data-reveal>A&lt; PROJECTS</div>
-    <h2 class="projects-h2" data-reveal>Where I've built product: inside a company, and on my own</h2>
+    <div class="section-eyebrow" data-reveal data-i18n="projects.eyebrow">A&lt; PROJECTS</div>
+    <h2 class="projects-h2" data-reveal data-i18n="projects.h2">Where I've built product: inside a company, and on my own</h2>
 
-    <div class="projects-grid">
-      <div class="projects-col office-col">
-        <div class="projects-col-head">
-          <div class="icon-building" aria-hidden="true">
-            <div class="ib-body"></div>
-            <div class="ib-win ib-win1"></div><div class="ib-win ib-win2"></div>
-            <div class="ib-win ib-win3"></div><div class="ib-win ib-win4"></div>
-            <div class="ib-door"></div>
+    <article class="case-study" data-reveal>
+      <button type="button" class="case-toggle" aria-expanded="false" aria-controls="case-mahou">
+        <span class="case-toggle-head">
+          <span class="case-category" data-i18n="case.mahou.category">Intrapreneurship · Growth &amp; go-to-market · B2C ecommerce</span>
+          <span class="case-title">Grifo Mahou en Casa</span>
+        </span>
+        <span class="case-toggle-icon" aria-hidden="true"></span>
+      </button>
+      <div class="case-content-wrap" id="case-mahou">
+        <div class="case-content-inner">
+          <div class="case-block">
+            <div class="case-label" data-i18n="case.challenge">Challenge</div>
+            <p data-i18n="case.mahou.challenge">Mahou San Miguel had launched a new home service to test a new business model. The goal was to grow it without breaking the experience, and to find out if adoption went beyond early users and if the operation could handle expansion.</p>
           </div>
-          <div class="col-label">AT THE OFFICE</div>
-        </div>
-        <div class="office-cards">
-          <div class="office-card" data-reveal>
-            <div class="office-card-head">
-              <div>
-                <div class="office-org">Mahou San Miguel</div>
-                <div class="office-meta">Innovation Product Manager · May 2023 – July 2024</div>
-              </div>
-            </div>
-            <div class="office-summary">Spain's leading beer company. End-to-end owner of Grifo Mahou en Casa, an ecommerce intrapreneurship project for home beer tap rental — the service ran in 8 provinces, with low digital sales and inconsistent operations across 25 technical partners. Defined GTM and roadmap, owned B2C/B2B acquisition and the dev backlog, standardized the operating model across partners, ran comms strategy, and led an AI chatbot pilot with Microsoft Copilot.</div>
-            <div class="office-results">
-              <div class="result-stat">8 → 20 provinces in 1yr</div>
-              <div class="result-stat">2× digital sales in 6mo</div>
-              <div class="result-stat">20% recurrence</div>
-              <div class="result-stat">€90k comms budget</div>
+          <div class="case-block">
+            <div class="case-label" data-i18n="case.role">My role</div>
+            <p data-i18n="case.mahou.role">I joined after launch and owned its growth: go-to-market, ecommerce, product backlog, and the partner network that made expansion possible.</p>
+          </div>
+          <div class="case-block">
+            <div class="case-label" data-i18n="case.whatIDid">What I did</div>
+            <ul class="case-list" data-i18n-html="case.mahou.whatIDid">
+              <li>Defined user stories and prioritized the product backlog with the dev team, based on data and user research.</li>
+              <li>Iterated the value proposition, the service and the ICP from user feedback and market response, testing offers and messages to improve conversion.</li>
+              <li>Moved the media plan from awareness to performance: digital, influencers, email, OOH and in-store.</li>
+              <li>Standardized the service with 25 technical partners before opening new provinces, so the model was replicable.</li>
+            </ul>
+          </div>
+          <div class="case-block">
+            <div class="case-label" data-i18n="case.results">Results</div>
+            <div class="case-stats">
+              <div class="result-stat" data-i18n="case.mahou.stat1">8 to 20 provinces</div>
+              <div class="result-stat" data-i18n="case.mahou.stat2">Digital sales x2 in six months</div>
+              <div class="result-stat" data-i18n="case.mahou.stat3">20% recurrence among existing customers</div>
+              <div class="result-stat" data-i18n="case.mahou.stat4">25 partners under one service standard</div>
             </div>
           </div>
         </div>
       </div>
+    </article>
 
-      <div class="projects-col ooto-col">
-        <div class="projects-col-head">
-          <div class="icon-mountain" aria-hidden="true">
-            <div class="im-sun"></div>
-            <div class="im-mtn im-mtn1"></div>
-            <div class="im-mtn im-mtn2"></div>
+    <article class="case-study" data-reveal>
+      <button type="button" class="case-toggle" aria-expanded="false" aria-controls="case-circulo">
+        <span class="case-toggle-head">
+          <span class="case-category" data-i18n="case.circulo.category">0-to-1 product · Discovery &amp; validation · Go-to-market</span>
+          <span class="case-title">Círculo</span>
+        </span>
+        <span class="case-toggle-icon" aria-hidden="true"></span>
+      </button>
+      <div class="case-content-wrap" id="case-circulo">
+        <div class="case-content-inner">
+          <div class="case-block">
+            <div class="case-label" data-i18n="case.challenge">Challenge</div>
+            <p data-i18n="case.circulo.challenge">NGOs don't lose grants for lack of calls, but for lack of a system to manage them: scattered calls, no central documents, missed deadlines. In 2024, Spain distributed over €41bn across 71,000+ calls. We identified this at CINK Venturing's hackathon (September 2025), won first prize, and got direct access to the NoCode4Culture incubation.</p>
           </div>
-          <div class="col-label">OUT OF THE OFFICE</div>
+          <div class="case-block">
+            <div class="case-label" data-i18n="case.role">My role</div>
+            <p data-i18n="case.circulo.role">Co-founder (marketing, strategy, sales): problem research, NGO interviews, product definition, pitch and user validation.</p>
+          </div>
+          <div class="case-block">
+            <div class="case-label" data-i18n="case.whatWeDid">What we did</div>
+            <ul class="case-list" data-i18n-html="case.circulo.whatWeDid">
+              <li>Defined the value proposition from benchmark and interviews: grant search on autopilot.</li>
+              <li>Researched pricing and willingness to pay.</li>
+              <li>Built a functional prototype with three core features: grant explorer, status tracker, document manager.</li>
+              <li>Pitched at demo day and captured leads through Typeform.</li>
+            </ul>
+          </div>
+          <div class="case-block">
+            <div class="case-label" data-i18n="case.results">Results</div>
+            <p data-i18n="case.circulo.results">A functional prototype in three months, and NGOs interested in testing it.</p>
+          </div>
+          <div class="case-block">
+            <div class="case-label" data-i18n="case.circulo.stageLabel">Stage reached</div>
+            <p data-i18n="case.circulo.stage">Discovery, value proposition and functional prototype, ready for beta. What was left to test with real users: whether NGOs understood the value proposition, were willing to use it, and whether it met their expectations of solving the problem.</p>
+          </div>
         </div>
-        <div class="ooto-intro" data-reveal>Side-projects built from scratch.</div>
+      </div>
+    </article>
 
-        <div class="ooto-cards">
-          <a href="https://gaping.vercel.app/" target="_blank" rel="noopener" class="ooto-featured" data-reveal>
-            <div class="ooto-image">
-              <div class="ooto-stripes"></div>
-              <div class="ooto-scan"></div>
-              <div class="ooto-slot">[ gaping.vercel.app ]</div>
-            </div>
-            <div class="ooto-body">
-              <div class="ooto-name">GAPING</div>
-              <div class="ooto-tags">
-                <span class="tag">solo-built</span><span class="tag">AI tools</span><span class="tag">case study</span>
-              </div>
-              <div class="ooto-blurb">A product case study applied to my own professional development — designed, built and launched solo with AI tools, no prior coding background.</div>
-              <div class="ooto-view">view case <span>→</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span></div>
-            </div>
+    <article class="case-study" data-reveal>
+      <button type="button" class="case-toggle" aria-expanded="false" aria-controls="case-gaping">
+        <span class="case-toggle-head">
+          <span class="case-category" data-i18n="case.gaping.category">Product thinking · Discovery · Self-directed go-to-market</span>
+          <span class="case-title">GAPING</span>
+        </span>
+        <span class="case-toggle-icon" aria-hidden="true"></span>
+      </button>
+      <div class="case-content-wrap" id="case-gaping">
+        <div class="case-content-inner">
+          <div class="case-block">
+            <div class="case-label" data-i18n="case.challenge">Challenge</div>
+            <p data-i18n="case.gaping.challenge">From leading the growth of an ecommerce and developing new beverages at Mahou San Miguel, to creating my own professional development hypothesis. A year outside the office to explore, contribute and learn by experimenting in different contexts, turning experiences into new skills. With finite time and money I couldn’t do everything, so every choice meant discarding something.</p>
+          </div>
+          <div class="case-block">
+            <div class="case-label" data-i18n="case.whatIDid">What I did</div>
+            <ul class="case-list" data-i18n-html="case.gaping.whatIDid">
+              <li>Validated the hypothesis before committing: does it solve something real, is it viable, is there demand for the profile.</li>
+              <li>Benchmarked over a dozen alternatives (volunteering, languages, travel and work, training, entrepreneurship) with online research and informal interviews.</li>
+              <li>Set one decision criterion: each experience had to create impact for others, take me out of my comfort zone, and teach me something new. Otherwise it stayed out of the roadmap.</li>
+              <li>Ran the experiences, each tied to a skill: Ruta Inti (adaptability), Camino de Santiago with two NGOs (user research), volunteering in Lithuania (project management), Cink Venturing incubator (MVP and validation).</li>
+              <li>Launched it as a product: defined the channels and the narrative, and built the site myself with Claude Code.</li>
+            </ul>
+          </div>
+          <div class="case-block">
+            <div class="case-label" data-i18n="case.results">Results</div>
+            <p data-i18n="case.gaping.results">I strengthened my skills and self-knowledge, contributed to others along the way, and prepared myself for the product manager role by combining soft skills with technical product skills and AI.</p>
+          </div>
+          <a href="https://gaping.vercel.app/proyecto" target="_blank" rel="noopener" class="case-link">
+            <span data-i18n="case.gaping.link">See the full story and how I built it</span> <span>→</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span>
           </a>
-
-          <div class="ooto-simple" data-reveal>
-            <div class="ooto-simple-name">Círculo</div>
-            <div class="ooto-simple-blurb">1st place, NoCode4Culture hackathon → Cink Venturing incubator. AI-powered grant management platform, validated at demo day.</div>
-          </div>
-          <div class="ooto-simple" data-reveal>
-            <div class="ooto-simple-name">SalarySailor</div>
-            <div class="ooto-simple-blurb">1 of 60 selected among 1,100+ applicants (BYG, Fundación LQDVI). 2nd place, national final.</div>
-          </div>
-          <div class="ooto-simple" data-reveal>
-            <div class="ooto-simple-name">Fufu</div>
-            <div class="ooto-simple-blurb">Winning project, Ven y Verás program, Universidad Francisco de Vitoria. Top 5.</div>
-          </div>
         </div>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
@@ -326,14 +388,13 @@
 <section id="contact" class="contact-section">
   <div class="contact-glow" id="contactGlow"></div>
   <div class="contact-inner">
-    <div class="section-eyebrow eyebrow-dark">A&lt; CONTACT</div>
-    <h2 class="contact-h2">Looking for a Product Manager for your team?</h2>
-    <p class="contact-p">Tell me about the role and I'll tell you within 24h if we're a fit. If I'm not, I'll say so — and if I know someone who is, I'll introduce you.</p>
-    <p class="contact-availability">available immediately · madrid hybrid or remote</p>
+    <div class="section-eyebrow eyebrow-dark" data-i18n="contact.eyebrow">A&lt; CONTACT</div>
+    <h2 class="contact-h2" data-i18n="contact.h2">Looking for a Product Manager for your team?</h2>
+    <p class="contact-availability" data-i18n="contact.availability">available immediately · madrid hybrid or remote</p>
     <div class="contact-buttons">
-      <a href="mailto:amenorgomez@gmail.com" class="pill-btn contact-pill-solid">send email</a>
+      <a href="mailto:amenorgomez@gmail.com" class="pill-btn contact-pill-solid" data-i18n="contact.sendEmail">send email</a>
       <a href="https://www.linkedin.com/in/aliciamenorgomez/" target="_blank" rel="noopener" class="pill-btn contact-pill-outline">linkedin ↗<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
-      <a href="assets/cv-alicia-menor-gomez.pdf" download class="pill-btn contact-pill-outline">download cv ↓</a>
+      <a href="assets/cv-alicia-menor-gomez.pdf" download class="pill-btn contact-pill-outline" data-i18n="contact.downloadCv">download cv ↓</a>
     </div>
   </div>
 </section>
@@ -343,6 +404,7 @@
   <div>A&lt;</div>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="js/i18n.js?v=11"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>
