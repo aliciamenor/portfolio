@@ -439,12 +439,13 @@ button:focus-visible,
 
 .experience-list { margin-top: 16px; border-top: 1px solid var(--border-12); }
 .exp-row {
-  display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1.4fr) auto; gap: 18px; align-items: center;
+  display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1.4fr) auto; gap: 18px; align-items: start;
   padding: 22px 6px; border-bottom: 1px solid var(--border-12);
   transition: background .2s ease;
 }
 .exp-row:hover { background: var(--bg-raised-soft-2); }
 .exp-org { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.exp-years { padding-top: 0.2em; }
 .exp-logo { flex: none; height: 30px; width: 62px; object-fit: contain; object-position: center; }
 /* Several partner logos use dark text meant for a white background — on the
    dark theme they'd disappear against the dark card, so give them a light
