@@ -593,13 +593,18 @@ button:focus-visible,
 .case-link:hover { color: var(--accent); }
 
 /* ===== Contact ===== */
-.contact-section { position: relative; overflow: hidden; background: #14130f; color: #f2f0ea; padding: clamp(56px,min(10vh,11vw),150px) clamp(24px,6vw,110px); }
+.contact-section {
+  position: relative; overflow: hidden; background: #14130f; color: #f2f0ea;
+  padding: clamp(56px,min(10vh,11vw),150px) clamp(24px,6vw,110px);
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+}
 .contact-glow {
   position: absolute; width: 520px; height: 520px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, oklch(0.58 0.15 45 / 0.35), transparent 70%);
   left: 50%; top: 50%; transform: translate(-50%, -50%); filter: blur(10px);
 }
-.contact-inner { position: relative; max-width: 1400px; margin: 0 auto; }
+.contact-inner { position: relative; width: 100%; max-width: 1400px; margin: 0 auto; }
 .contact-h2 { font: 700 clamp(40px,7vw,104px)/0.98 Archivo, sans-serif; letter-spacing: -0.05em; margin: 0 0 26px; text-wrap: balance; }
 .contact-p { font: 400 clamp(15px,1.3vw,19px)/1.6 Archivo, sans-serif; color: rgba(242,240,234,0.66); max-width: 48ch; margin: 0 0 12px; text-wrap: pretty; }
 .contact-availability { font: 400 13px/1.5 'JetBrains Mono', monospace; color: rgba(242,240,234,0.42); margin: 0 0 40px; }
