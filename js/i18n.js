@@ -44,10 +44,14 @@
     'about.email.to': { en: 'hiring@yourteam.com', es: 'rrhh@tuequipo.com' },
     'about.email.subject': { en: "Hi, I'm Alicia Menor", es: 'Hola, soy Alicia Menor' },
 
-    'exp.generation': { en: 'Product Manager, Operations &amp; Marketing Specialist <span class="dim2">· Education &amp; employment</span>', es: 'Product Manager, especialista en Operaciones y Marketing <span class="dim2">· Educación y empleo</span>' },
-    'exp.mahou': { en: 'Innovation Product Manager <span class="dim2">· FMCG · beverages</span>', es: 'Innovation Product Manager <span class="dim2">· Gran consumo · bebidas</span>' },
-    'exp.omnicom': { en: 'Digital Marketing &amp; Comms Junior <span class="dim2">· Communications · PR</span>', es: 'Digital Marketing y Comunicación Junior <span class="dim2">· Comunicación · RRPP</span>' },
-    'exp.ipmark': { en: 'Marketing Junior <span class="dim2">· Media · B2B events</span>', es: 'Marketing Junior <span class="dim2">· Medios · eventos B2B</span>' },
+    'exp.generation.role': { en: 'Product Operations Manager', es: 'Product Operations Manager' },
+    'exp.generation.sector': { en: 'Education & employment', es: 'Educación y empleo' },
+    'exp.mahou.role': { en: 'Innovation Product Manager', es: 'Innovation Product Manager' },
+    'exp.mahou.sector': { en: 'FMCG · beverages', es: 'Gran consumo · bebidas' },
+    'exp.omnicom.role': { en: 'Digital Marketing & Comms Junior', es: 'Digital Marketing y Comunicación Junior' },
+    'exp.omnicom.sector': { en: 'Communications · PR', es: 'Comunicación · RRPP' },
+    'exp.ipmark.role': { en: 'Marketing Junior', es: 'Marketing Junior' },
+    'exp.ipmark.sector': { en: 'Media · B2B events', es: 'Medios · eventos B2B' },
 
     'edu.label': { en: 'EDUCATION', es: 'EDUCACIÓN' },
     'edu.title1': { en: 'Double Degree in Advertising, PR & Marketing (bilingual)', es: 'Doble Grado en Publicidad, RRPP y Marketing (bilingüe)' },
