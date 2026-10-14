@@ -109,7 +109,8 @@ button:focus-visible,
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .marquee-track { animation: none !important; overflow-x: auto; }
+  .marquee-wrap { overflow-x: auto; }
+  .marquee-track { animation: none !important; }
   [data-reveal] { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
@@ -454,8 +455,13 @@ button:focus-visible,
   display: flex; width: max-content; animation: mq 34s linear infinite;
   font: 500 13px/1 'JetBrains Mono', monospace; letter-spacing: 0.1em; white-space: nowrap;
 }
-/* Let people stop the auto-scrolling ticker to read it (WCAG 2.2.2). */
-.marquee-wrap:hover .marquee-track,
+/* Let people stop the auto-scrolling ticker to read it (WCAG 2.2.2). Gated to
+   devices with a real pointer: on touch, tapping the bar leaves :hover stuck
+   "on" forever (no mouseleave ever fires), which froze the ticker permanently
+   on mobile Safari/Chrome after the first touch anywhere near it. */
+@media (hover: hover) and (pointer: fine) {
+  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+}
 .marquee-wrap:focus-within .marquee-track { animation-play-state: paused; }
 .marquee-group { display: flex; gap: 44px; padding-right: 44px; flex: none; }
 .accent-star { color: var(--accent); }
