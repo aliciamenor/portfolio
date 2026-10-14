@@ -384,6 +384,15 @@ button:focus-visible,
   transition: opacity .35s ease, transform .35s ease, background .3s ease, border-color .3s ease;
 }
 .email-window.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+/* The letter can be much taller than the window on short/narrow phones —
+   .email-body scrolls internally, but with no visible scrollbar on touch
+   there was nothing telling people more text existed below; it just read as
+   cut off mid-sentence. This fade hints at it regardless of theme/overflow. */
+.email-window::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34px;
+  background: linear-gradient(to bottom, transparent, var(--bg-raised));
+  pointer-events: none;
+}
 .email-bar {
   display: flex; align-items: center; gap: 7px; padding: 11px 18px;
   border-bottom: 1px solid var(--border-12); user-select: none; flex: none;
@@ -403,6 +412,7 @@ button:focus-visible,
 }
 .email-body {
   flex: 1; min-height: 0; overflow-y: auto;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
   padding: clamp(20px,2.4vw,30px) clamp(22px,3vw,34px);
   font: 400 clamp(14px,1vw,15.5px)/1.58 Archivo, sans-serif;
   color: var(--ink-68); white-space: pre-wrap;
@@ -639,17 +649,24 @@ button:focus-visible,
 
 /* ===== Contact ===== */
 .contact-section {
+  /* The footer now lives inside this section (see index.html) so the two
+     share one viewport-tall block with no gap between them: column flex
+     with auto margins centers .contact-inner in the leftover space while
+     the footer keeps its own natural height at the bottom. Previously the
+     footer was a separate element after this section, so the vertical
+     centering left a large dead gap between the buttons and the footer at
+     the very end of the page. */
   position: relative; overflow: hidden; background: #14130f; color: #f2f0ea;
-  padding: clamp(56px,min(10vh,11vw),150px) clamp(24px,6vw,110px);
+  padding: clamp(56px,min(10vh,11vw),150px) clamp(24px,6vw,110px) 0;
   min-height: 100vh; min-height: 100svh;
-  display: flex; align-items: center;
+  display: flex; flex-direction: column;
 }
 .contact-glow {
   position: absolute; width: 520px; height: 520px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, oklch(0.58 0.15 45 / 0.35), transparent 70%);
   left: 50%; top: 50%; transform: translate(-50%, -50%); filter: blur(10px);
 }
-.contact-inner { position: relative; width: 100%; max-width: 1400px; margin: 0 auto; }
+.contact-inner { position: relative; width: 100%; max-width: 1400px; margin: auto auto; }
 .contact-h2 { font: 700 clamp(40px,7vw,104px)/0.98 Archivo, sans-serif; letter-spacing: -0.05em; margin: 0 0 26px; text-wrap: balance; }
 .contact-p { font: 400 clamp(15px,1.3vw,19px)/1.6 Archivo, sans-serif; color: rgba(242,240,234,0.66); max-width: 48ch; margin: 0 0 12px; text-wrap: pretty; }
 .contact-availability { font: 400 13px/1.5 'JetBrains Mono', monospace; color: rgba(242,240,234,0.42); margin: 0 0 40px; }
@@ -662,7 +679,11 @@ button:focus-visible,
 /* ===== Footer ===== */
 .site-footer {
   display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center;
-  padding: 26px clamp(24px,6vw,110px); font: 400 12px/1 'JetBrains Mono', monospace; color: var(--ink-5);
+  padding: 26px clamp(24px,6vw,110px); font: 400 12px/1 'JetBrains Mono', monospace;
+  /* Lives inside .contact-section now, which is always dark regardless of
+     site theme — var(--ink-5) flips to a near-black in light mode and would
+     be nearly invisible here, so this is a fixed light tone, not themed. */
+  color: rgba(242,240,234,0.45);
 }
 
 /* ===== Responsive ===== */
