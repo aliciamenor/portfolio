@@ -686,15 +686,19 @@ button:focus-visible,
     /* Lower Y shows more of the office ceiling/windows above her head
        instead of cropping tight to the face. */
     object-position: 38% 20%;
-    -webkit-mask-image: linear-gradient(to top, #000 78%, transparent 100%);
-    mask-image: linear-gradient(to top, #000 78%, transparent 100%);
+    /* Stays fully clear until well past her face (~80% up the band) — the
+       previous fade started at 78%, which landed squarely on her forehead
+       and read as a shadow across the face. Only the sliver above her head
+       (80-100%) blends into the dark hero-copy block above. */
+    -webkit-mask-image: linear-gradient(to top, #000 85%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 85%, transparent 100%);
   }
   /* Lighter than before and spread over a longer run, so the photo reads
      through the top of the band (office windows visible above her head)
      instead of being blacked out — while still easing gradually into the
      dark hero-copy block above instead of a hard seam. */
   .grade-1 {
-    background: linear-gradient(to top, rgba(11,11,9,0) 0%, rgba(11,11,9,0.08) 45%, rgba(11,11,9,0.3) 70%, rgba(11,11,9,0.55) 88%, rgba(11,11,9,0.8) 100%);
+    background: linear-gradient(to top, rgba(11,11,9,0) 0%, rgba(11,11,9,0) 78%, rgba(11,11,9,0.4) 92%, rgba(11,11,9,0.75) 100%);
   }
   .grade-2 { background: none; }
   /* Anchor the copy to the top rather than centring it: when the block is
