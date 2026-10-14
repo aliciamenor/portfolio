@@ -22,7 +22,8 @@
     stageVeil: document.getElementById('stageVeil'),
     stageFade: document.getElementById('stageFade'),
     navToggle: document.getElementById('navToggle'),
-    mobileNav: document.getElementById('mobileNav')
+    mobileNav: document.getElementById('mobileNav'),
+    logo: document.querySelector('.logo')
   };
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,6 +49,12 @@
     setTheme(isDark ? 'light' : 'dark');
   });
   setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+  // ===== Logo: scroll to top without leaving #top in the URL =====
+  els.logo.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
 
   // ===== Mobile nav (hamburger) =====
   function closeMobileNav() {
