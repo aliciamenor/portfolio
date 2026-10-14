@@ -280,12 +280,6 @@ button:focus-visible,
 .grade { position: absolute; inset: 0; }
 .grade-1 { background: linear-gradient(95deg, rgba(11,11,9,0.94) 0%, rgba(11,11,9,0.86) 34%, rgba(11,11,9,0.4) 54%, rgba(11,11,9,0.06) 74%, rgba(11,11,9,0.12) 100%); }
 .grade-2 { background: linear-gradient(to top, rgba(11,11,9,0.4), transparent 34%); }
-.scanlines {
-  position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.16) 0 1px, transparent 1px 3px);
-  opacity: 0.4;
-}
-
 .hero-copy {
   position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start;
   padding: clamp(104px,15vh,150px) clamp(24px,5vw,96px) clamp(80px,12vh,120px);
