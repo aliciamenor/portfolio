@@ -700,8 +700,8 @@ button:focus-visible,
        previous fade started at 78%, which landed squarely on her forehead
        and read as a shadow across the face. Only the sliver above her head
        (80-100%) blends into the dark hero-copy block above. */
-    -webkit-mask-image: linear-gradient(to top, #000 85%, transparent 100%);
-    mask-image: linear-gradient(to top, #000 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 70%, transparent 100%);
   }
   /* Lighter than before and spread over a longer run, so the photo reads
      through the top of the band (office windows visible above her head)
