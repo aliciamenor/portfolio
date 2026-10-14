@@ -193,6 +193,37 @@ button:focus-visible,
 .site-header.light .lang-toggle { border-color: rgba(20,19,15,0.2); color: #14130f; }
 .lang-toggle:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
+.nav-toggle {
+  display: none; flex: none; width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(244,242,236,0.32); background: transparent; color: #f4f2ec;
+  align-items: center; justify-content: center; cursor: pointer; gap: 4px;
+  flex-direction: column; transition: background .2s ease, border-color .2s ease;
+}
+.nav-toggle-bar { display: block; width: 15px; height: 1.5px; background: currentColor; border-radius: 1px; transition: transform .25s ease, opacity .25s ease; }
+.site-header.light .nav-toggle { border-color: rgba(20,19,15,0.2); color: #14130f; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+.mobile-nav {
+  display: none;
+  position: absolute; top: 100%; left: 0; right: 0;
+  flex-direction: column;
+  background: #0d0d0b;
+  border-bottom: 1px solid rgba(244,242,236,0.14);
+  padding: 6px clamp(24px,6vw,110px) 14px;
+  transform: translateY(-8px); opacity: 0; pointer-events: none;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.site-header.light .mobile-nav { background: #f2f0ea; border-bottom-color: var(--border-08); }
+.mobile-nav.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+.mobile-nav a {
+  padding: 13px 2px; font: 500 14px/1 'JetBrains Mono', monospace; letter-spacing: 0.02em;
+  color: #f4f2ec; border-bottom: 1px solid rgba(244,242,236,0.12);
+}
+.site-header.light .mobile-nav a { color: #14130f; border-bottom-color: var(--border-08); }
+.mobile-nav a:last-child { border-bottom: none; }
+
 /* ===== Stage (hero + about email share one pinned photo) =====
    .stage is the sticky containing block, so .stage-media stays pinned for the
    whole hero runway AND the About email on top of it. Layout height is
@@ -403,9 +434,18 @@ button:focus-visible,
 /* ===== Marquee ===== */
 /* Closes the About block (experience + education) rather than introducing it. */
 .marquee-wrap {
+  position: relative;
   border-block: 1px solid var(--border-12); background: #14130f; color: #f2f0ea;
   overflow: hidden; padding: 18px 0;
 }
+/* Fade the ticker into the bar's own background at both edges instead of
+   hard-clipping mid-word — a real mask would let the page's own background
+   show through instead, which jumps between light/dark themes. */
+.marquee-wrap::before, .marquee-wrap::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: clamp(28px,8vw,72px); z-index: 1; pointer-events: none;
+}
+.marquee-wrap::before { left: 0; background: linear-gradient(to right, #14130f, transparent); }
+.marquee-wrap::after { right: 0; background: linear-gradient(to left, #14130f, transparent); }
 .marquee-label {
   text-align: center; font: 500 10.5px/1 'JetBrains Mono', monospace; letter-spacing: 0.18em;
   color: rgba(242,240,234,0.4); margin-bottom: 12px;
@@ -625,11 +665,12 @@ button:focus-visible,
   .exp-row { grid-template-columns: 1fr; gap: 6px; }
   .exp-years { text-align: left; }
   .site-header { padding: 14px 16px; gap: 10px; }
-  .nav {
-    gap: 14px; justify-content: flex-start;
-    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-  }
+  /* The scrollable text nav was undiscoverable (no scrollbar, "projects" sat
+     off-screen) — collapse it behind a hamburger that opens a full-width
+     dropdown instead. */
+  .nav { display: none; }
+  .nav-toggle { display: flex; }
+  .mobile-nav { display: flex; }
   .pill-btn { flex-shrink: 0; }
   .header-pill { padding: 9px 12px; }
   .header-controls { gap: 6px; }
@@ -637,15 +678,17 @@ button:focus-visible,
 
   /* Hero photo: switch from a right-side strip to a full-width band across
      the bottom, so both her face and the laptop show without empty margins,
-     and pull the text block up close to it instead of leaving a dead gap. */
-  .photo-wrap { left: 0; right: 0; top: auto; bottom: 0; width: 100%; height: 52vh; transform-origin: 50% 70%; }
+     and pull the text block up close to it instead of leaving a dead gap.
+     Band is taller than on desktop so the face has room to clear the copy
+     block above it (was getting cut by the skill pills/CTA buttons). */
+  .photo-wrap { left: 0; right: 0; top: auto; bottom: 0; width: 100%; height: 58vh; transform-origin: 50% 74%; }
   .hero-photo {
-    object-position: 40% 46%;
+    object-position: 38% 34%;
     -webkit-mask-image: linear-gradient(to top, #000 82%, transparent 100%);
     mask-image: linear-gradient(to top, #000 82%, transparent 100%);
   }
   .grade-1 {
-    background: linear-gradient(to top, rgba(11,11,9,0.1) 0%, rgba(11,11,9,0.5) 46%, rgba(11,11,9,0.95) 58%, #0d0d0b 100%);
+    background: linear-gradient(to top, rgba(11,11,9,0.1) 0%, rgba(11,11,9,0.55) 40%, rgba(11,11,9,0.96) 52%, #0d0d0b 100%);
   }
   .grade-2 { background: none; }
   /* Anchor the copy to the top rather than centring it: when the block is
@@ -653,15 +696,25 @@ button:focus-visible,
      under the header and clipped it. Overflow now runs downward instead, into
      the darkest part of the gradient, where it stays readable. */
   .hero-copy {
-    padding-top: clamp(84px,10vh,112px); padding-bottom: calc(42vh + 8px);
+    padding-top: clamp(76px,9vh,100px); padding-bottom: calc(47vh + 8px);
     justify-content: flex-start;
   }
-  .hero-h1 { margin-bottom: 14px; }
-  .hero-status { margin-top: 20px; }
-  .hero-skills { margin-top: 12px; }
-  .hero-icon-links { margin-top: 20px; }
+  .hero-h1 { margin-bottom: 12px; }
+  .hero-tagline { max-width: 34ch; }
+  .hero-status { margin-top: 14px; }
+  /* Secondary flourish line — the tagline above already carries the message,
+     and every line here competes with the photo for the same tight band. */
+  .hero-flow { display: none; }
+  .hero-skills { margin-top: 10px; gap: 7px; max-width: 100%; }
+  .skill-pill { font-size: 10.5px; padding: 6.5px 11px; }
+  .hero-icon-links { margin-top: 16px; gap: 10px; }
+  .hero-cta-btn { padding: 12px 20px; }
   .hero-hint {
     background: rgba(13,13,11,0.55); backdrop-filter: blur(6px);
     padding: 7px 12px; border-radius: 999px; bottom: 18px;
   }
+}
+
+@media (max-width: 400px) {
+  .hero-skills li:nth-child(n+4) { display: none; }
 }

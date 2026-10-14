@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://aliciamenor.com/assets/alicia-hero.jpeg">
 
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=16">
 <script>
 (function () {
   var stored = localStorage.getItem('theme');
@@ -48,7 +48,17 @@
       <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
     </button>
     <a href="mailto:amenorgomez@gmail.com" class="pill-btn header-pill" data-i18n="cta.letstalk">let's talk</a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
   </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Principal móvil">
+    <a href="#about" data-i18n="nav.about">about</a>
+    <a href="#references" data-i18n="nav.references">references</a>
+    <a href="#projects" data-i18n="nav.projects">projects</a>
+  </nav>
 </header>
 
 <!-- ============ STAGE ============ -->
@@ -429,7 +439,7 @@
   <div>A&lt;</div>
 </footer>
 
-<script src="js/i18n.js?v=14"></script>
-<script src="js/main.js?v=14"></script>
+<script src="js/i18n.js?v=15"></script>
+<script src="js/main.js?v=15"></script>
 </body>
 </html>
