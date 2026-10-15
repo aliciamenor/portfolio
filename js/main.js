@@ -56,6 +56,13 @@
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 
+  // ===== Analytics: count CV downloads (Vercel Web Analytics custom event) =====
+  document.querySelectorAll('a[href$=".pdf"]').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (typeof window.va === 'function') window.va('event', { name: 'cv_download' });
+    });
+  });
+
   // ===== Mobile nav (hamburger) =====
   function closeMobileNav() {
     els.navToggle.setAttribute('aria-expanded', 'false');
